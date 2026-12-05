@@ -15,11 +15,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Upgrade npm and node-gyp for VS 2026 support
+        run: npm install -g npm@latest node-gyp@latest
+
       - name: Enable pnpm
         run: corepack enable
 
       - name: Install dependencies
-        run: pnpm install
+        shell: pwsh
+        run: |
+          $env:npm_config_node_gyp = "$(npm root -g)\node-gyp\bin\node-gyp.js"
+          pnpm install
 
       - name: Build Windows executable
         run: pnpm build
